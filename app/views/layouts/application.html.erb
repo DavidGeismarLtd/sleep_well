@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Sleep Well" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Sleep Well">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-[#0a0a0a] text-gray-200 min-h-screen">
+    <!-- Flash Messages -->
+    <% if notice %>
+      <div data-controller="flash" class="fixed top-4 right-4 bg-green-900/90 border border-green-700 text-green-200 px-6 py-4 rounded-sm shadow-lg z-50 max-w-md cursor-pointer" data-action="click->flash#dismiss">
+        <%= notice %>
+      </div>
+    <% end %>
+
+    <% if alert %>
+      <div data-controller="flash" class="fixed top-4 right-4 bg-red-900/90 border border-red-700 text-red-200 px-6 py-4 rounded-sm shadow-lg z-50 max-w-md cursor-pointer" data-action="click->flash#dismiss">
+        <%= alert %>
+      </div>
+    <% end %>
+
+    <%= yield %>
+  </body>
+</html>

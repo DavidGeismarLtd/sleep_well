@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Admin - Sleep Well" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-[#0a0a0a] text-gray-200 min-h-screen">
+    <!-- Admin Navigation -->
+    <nav class="bg-[#1a1a1a] border-b border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center gap-8">
+            <%= link_to "SleepWell Admin", admin_root_path, class: "text-xl font-light text-white" %>
+
+            <div class="flex gap-6">
+              <%= link_to "Dashboard", admin_root_path, class: "text-gray-400 hover:text-white transition-colors" %>
+              <%= link_to "Orders", admin_orders_path, class: "text-gray-400 hover:text-white transition-colors" %>
+              <%= link_to "Subscriptions", admin_subscriptions_path, class: "text-gray-400 hover:text-white transition-colors" %>
+              <%= link_to "Customers", admin_customers_path, class: "text-gray-400 hover:text-white transition-colors" %>
+              <%= link_to "Waitlist", admin_waitlist_entries_path, class: "text-gray-400 hover:text-white transition-colors" %>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <%= link_to "View Site", root_path, class: "text-gray-400 hover:text-white transition-colors" %>
+            <%= link_to "Log Out", logout_path, data: { turbo_method: :delete }, class: "text-gray-400 hover:text-white transition-colors" %>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <% if notice %>
+      <div class="bg-green-900/20 border-l-4 border-green-500 text-green-200 p-4 max-w-7xl mx-auto mt-4">
+        <%= notice %>
+      </div>
+    <% end %>
+
+    <% if alert %>
+      <div class="bg-red-900/20 border-l-4 border-red-500 text-red-200 p-4 max-w-7xl mx-auto mt-4">
+        <%= alert %>
+      </div>
+    <% end %>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+      <%= yield %>
+    </main>
+  </body>
+</html>
+

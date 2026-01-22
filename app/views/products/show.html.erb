@@ -1,0 +1,681 @@
+<!-- Navigation Bar -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-gray-900" data-controller="mobile-menu">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <%= link_to root_path, class: "text-white text-xl font-light tracking-tight hover:text-gray-300 transition-colors" do %>
+          SleepWell
+        <% end %>
+      </div>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center space-x-8">
+        <%= link_to "Product", product_path, class: "text-gray-400 hover:text-white transition-colors text-sm" %>
+        <%= link_to "Upgrade", upgrade_path, class: "text-gray-400 hover:text-white transition-colors text-sm" %>
+
+        <% if current_user %>
+          <%= link_to "Account", account_path, class: "text-gray-400 hover:text-white transition-colors text-sm" %>
+          <%= button_to "Logout", logout_path, method: :delete, class: "text-gray-400 hover:text-white transition-colors text-sm" %>
+        <% else %>
+          <%= link_to "Login", login_path, class: "px-4 py-2 bg-white text-black text-sm font-medium rounded-sm hover:bg-gray-200 transition-colors" %>
+        <% end %>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="md:hidden">
+        <button type="button" class="text-gray-400 hover:text-white" data-action="click->mobile-menu#toggle" data-mobile-menu-target="button">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="hidden md:hidden" data-mobile-menu-target="menu">
+    <div class="px-2 pt-2 pb-3 space-y-1 bg-[#0a0a0a] border-t border-gray-900">
+      <%= link_to "Product", product_path, class: "block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm" %>
+      <%= link_to "Upgrade", upgrade_path, class: "block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm" %>
+
+      <% if current_user %>
+        <%= link_to "Account", account_path, class: "block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm" %>
+        <%= button_to "Logout", logout_path, method: :delete, class: "block w-full text-left px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm" %>
+      <% else %>
+        <%= link_to "Login", login_path, class: "block px-3 py-2 text-white bg-white/10 hover:bg-white/20 transition-colors text-sm rounded-sm mx-3" %>
+      <% end %>
+    </div>
+  </div>
+</nav>
+
+<div class="min-h-screen bg-[#0a0a0a] relative overflow-hidden">
+  <!-- Animated Background Effects -->
+  <div class="fixed inset-0 overflow-hidden pointer-events-none">
+    <!-- Gradient Orbs with Animation -->
+    <div class="absolute top-0 -left-40 w-80 h-80 bg-purple-900/20 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+    <div class="absolute top-0 -right-40 w-80 h-80 bg-blue-900/20 rounded-full mix-blend-screen filter blur-3xl animate-blob animation-delay-2000"></div>
+    <div class="absolute -bottom-40 left-1/2 transform -translate-x-1/2 w-80 h-80 bg-indigo-900/20 rounded-full mix-blend-screen filter blur-3xl animate-blob animation-delay-4000"></div>
+
+    <!-- Spotlight Glows -->
+    <div class="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-gradient-radial from-purple-600/10 via-purple-600/5 to-transparent rounded-full filter blur-3xl"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-gradient-radial from-blue-600/10 via-blue-600/5 to-transparent rounded-full filter blur-3xl"></div>
+
+    <!-- Subtle Grid Pattern -->
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:100px_100px]"></div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 pt-32">
+    <!-- Enhanced Spotlight Effect for Hero -->
+    <div class="absolute inset-0 bg-gradient-radial from-purple-900/20 via-transparent to-transparent pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] bg-gradient-radial from-blue-600/15 via-purple-600/10 to-transparent rounded-full filter blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl w-full relative z-10">
+      <!-- Text Content Above Image -->
+      <div class="text-center mb-12 md:mb-16">
+        <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Introducing</p>
+        <h1 class="text-6xl md:text-8xl lg:text-9xl font-light text-white mb-8 leading-tight tracking-tight">
+          The Sleep<br>Upgrade™
+        </h1>
+        <p class="text-2xl md:text-3xl text-gray-400 font-light leading-relaxed max-w-3xl mx-auto">
+          Sleep is not recovery. Sleep is an upgrade.
+        </p>
+      </div>
+
+      <!-- Large Centered Box Image -->
+      <div class="relative max-w-5xl mx-auto mb-12 md:mb-16">
+        <!-- Dramatic Glow Effect Behind Box -->
+        <div class="absolute inset-0 bg-gradient-to-br from-purple-600/40 via-blue-600/30 to-indigo-600/40 rounded-lg filter blur-[100px] transform scale-110"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-purple-500/20 to-transparent rounded-lg filter blur-[60px]"></div>
+
+        <!-- Box Container with Vignette Effect -->
+        <div class="relative bg-gradient-to-br from-gray-700/20 via-gray-600/10 to-gray-700/20 rounded-lg border border-gray-600/30 overflow-hidden">
+          <!-- Radial Vignette to Focus on Box -->
+          <div class="absolute inset-0 bg-gradient-radial from-transparent via-transparent to-black/40"></div>
+
+          <!-- Top Light Reflection -->
+          <div class="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/5 to-transparent"></div>
+
+          <!-- Product Image -->
+          <div class="relative flex items-center justify-center p-8 md:p-16 lg:p-20">
+            <%= image_tag "box.png",
+              alt: "The Sleep Upgrade™ Box",
+              class: "w-full h-auto object-contain drop-shadow-[0_20px_100px_rgba(168,85,247,0.6)] max-h-[600px]" %>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA and Supporting Text Below Image -->
+      <div class="text-center max-w-3xl mx-auto space-y-8">
+        <p class="text-xl md:text-2xl text-gray-300 leading-relaxed">
+          A private luxury. A performance enhancer.<br class="hidden md:block">
+          A quiet rebellion against noise, stress, and chaos.
+        </p>
+
+        <div class="relative inline-block group">
+          <!-- Button Glow Effect -->
+          <div class="absolute -inset-3 bg-gradient-to-r from-purple-600/40 to-blue-600/40 rounded-sm blur-xl group-hover:blur-2xl transition-all duration-300 opacity-75 group-hover:opacity-100"></div>
+
+          <%= link_to "Begin Your Upgrade",
+            upgrade_path,
+            class: "relative inline-block px-12 py-6 bg-white text-black font-medium rounded-sm hover:bg-gray-100 transition-all text-lg md:text-xl shadow-2xl hover:shadow-[0_20px_60px_rgba(255,255,255,0.3)] transform hover:-translate-y-1" %>
+        </div>
+
+        <div class="flex items-center justify-center gap-8 md:gap-12 pt-6 flex-wrap">
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">✓</span>
+            <span class="text-sm md:text-base text-gray-400">30-day guarantee</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">✓</span>
+            <span class="text-sm md:text-base text-gray-400">Cancel anytime</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">🚚</span>
+            <span class="text-sm md:text-base text-gray-400">Ships in 2-3 days</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Inside Section -->
+  <section class="relative px-4 py-32 border-t border-gray-900">
+    <!-- Subtle Background Glow -->
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-indigo-900/5 to-transparent rounded-full filter blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl md:text-5xl font-light text-white mb-6">What's Inside</h2>
+        <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+          Opening it should feel like opening something personal.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Item 1: THE DESCENT™ Night Drops -->
+        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
+          <div class="absolute inset-0 bg-gradient-to-br from-blue-900/0 to-blue-900/0 group-hover:from-blue-900/5 group-hover:to-transparent transition-all duration-300"></div>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Image Side -->
+            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
+              <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent"></div>
+              <%= image_tag "sleep_drops.png",
+                alt: "THE DESCENT™ Night Drops",
+                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(59,130,246,0.3)]" %>
+            </div>
+
+            <!-- Content Side -->
+            <div class="relative z-10 p-8 md:p-10">
+              <h3 class="text-2xl font-light text-white mb-2">THE DESCENT™</h3>
+              <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Night Drops (Tincture)</p>
+
+              <p class="text-gray-300 leading-relaxed mb-4 italic">
+                Control the fall.
+              </p>
+
+              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+                A non-melatonin botanical tincture engineered for evenings that refuse to slow down. Each drop is a measured reduction in pace—nothing more, nothing less.
+              </p>
+
+              <div class="space-y-3 text-sm mb-6">
+                <div class="flex items-start gap-2">
+                  <span class="text-blue-400 mt-1">→</span>
+                  <span class="text-gray-400">Softens physical and cognitive tension</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-blue-400 mt-1">→</span>
+                  <span class="text-gray-400">Encourages parasympathetic dominance</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-blue-400 mt-1">→</span>
+                  <span class="text-gray-400">No melatonin, no dependency</span>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-6 border-t border-gray-800">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Use</p>
+                <p class="text-gray-400 text-sm">2–4 drops. Fifteen minutes before bed. After that, nothing else matters.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: THE MASK™ -->
+        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
+          <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/0 to-indigo-900/0 group-hover:from-indigo-900/5 group-hover:to-transparent transition-all duration-300"></div>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Image Side -->
+            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
+              <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/10 to-transparent"></div>
+              <%= image_tag "sleep_mask.png",
+                alt: "THE MASK™",
+                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(99,102,241,0.3)]" %>
+            </div>
+
+            <!-- Content Side -->
+            <div class="relative z-10 p-8 md:p-10">
+              <h3 class="text-2xl font-light text-white mb-2">THE MASK™</h3>
+              <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Darkness, engineered.</p>
+
+              <p class="text-gray-300 leading-relaxed mb-4">
+                THE MASK™ is not an accessory. It is a boundary. A physical signal to the brain that the external world is no longer relevant.
+              </p>
+
+              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+                Designed with a sculpted, weighted form, it applies gentle pressure while eliminating light completely—triggering the body's most primitive sleep cues.
+              </p>
+
+              <div class="space-y-3 text-sm mb-6">
+                <div class="flex items-start gap-2">
+                  <span class="text-indigo-400 mt-1">→</span>
+                  <span class="text-gray-400">Creates total visual blackout, even in daylight</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-indigo-400 mt-1">→</span>
+                  <span class="text-gray-400">Applies subtle, calming pressure across the face</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-indigo-400 mt-1">→</span>
+                  <span class="text-gray-400">Sculpted eye cups: no pressure on the eyes</span>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-gray-800">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">How to use</p>
+                <p class="text-gray-400 text-sm">Set it beside the bed. Turn off the light. Put it on last.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: THE PATCH™ -->
+        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
+          <div class="absolute inset-0 bg-gradient-to-br from-purple-900/0 to-purple-900/0 group-hover:from-purple-900/5 group-hover:to-transparent transition-all duration-300"></div>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Image Side -->
+            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
+              <div class="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-transparent"></div>
+              <%= image_tag "transdermal_patch.png",
+                alt: "THE PATCH™",
+                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(139,92,246,0.3)]" %>
+            </div>
+
+            <!-- Content Side -->
+            <div class="relative z-10 p-8 md:p-10">
+              <h3 class="text-2xl font-light text-white mb-2">THE PATCH™</h3>
+              <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Apply. Then let go.</p>
+
+              <p class="text-gray-300 leading-relaxed mb-4">
+                THE PATCH™ is a transdermal sleep patch designed to guide the body into rest without forcing it. No pills. No melatonin. No digestion.
+              </p>
+
+              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+                Applied to the skin, it delivers a slow, steady signal that the day is over—quieting the nervous system while you do nothing at all.
+              </p>
+
+              <div class="space-y-3 text-sm mb-6">
+                <div class="flex items-start gap-2">
+                  <span class="text-violet-400 mt-1">→</span>
+                  <span class="text-gray-400">Supports a gradual physiological downshift</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-violet-400 mt-1">→</span>
+                  <span class="text-gray-400">Transdermal delivery for smooth, sustained release</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-violet-400 mt-1">→</span>
+                  <span class="text-gray-400">Works through the night, disappears by morning</span>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-gray-800">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">How to use</p>
+                <p class="text-gray-400 text-sm">Apply once. Before screens go dark. Then stop intervening.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: NIGHT MIST™ -->
+        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
+          <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/0 to-cyan-900/0 group-hover:from-cyan-900/5 group-hover:to-transparent transition-all duration-300"></div>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Image Side -->
+            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
+              <div class="absolute inset-0 bg-gradient-to-br from-cyan-600/10 to-transparent"></div>
+              <%= image_tag "nightime_mist.png",
+                alt: "NIGHT MIST™",
+                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(34,211,238,0.3)]" %>
+            </div>
+
+            <!-- Content Side -->
+            <div class="relative z-10 p-8 md:p-10">
+              <h3 class="text-2xl font-light text-white mb-2">NIGHT MIST™</h3>
+              <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">The room goes quiet before you do.</p>
+
+              <p class="text-gray-300 leading-relaxed mb-4 italic">
+                This is not fragrance for pleasure.<br>
+                It is environmental permission.
+              </p>
+
+              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+                A single-scent pillow and linen spray designed to change the atmosphere, not overpower it. Applied to fabric, the scent settles slowly—creating a consistent sensory cue the brain learns to associate with rest.
+              </p>
+
+              <div class="space-y-3 text-sm mb-6">
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-1">→</span>
+                  <span class="text-gray-400">Marks the transition from day to night</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-1">→</span>
+                  <span class="text-gray-400">Reduces cognitive alertness through scent association</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-cyan-400 mt-1">→</span>
+                  <span class="text-gray-400">Low diffusion, close-range presence</span>
+                </div>
+              </div>
+
+              <div class="mb-6 p-4 bg-[#0a0a0a]/50 border border-gray-800 rounded-sm">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Scent Profile</p>
+                <p class="text-gray-400 text-sm">Warm. Dry. Subtle. Notes of soft wood, quiet air, and skin-level warmth.</p>
+              </div>
+
+              <div class="pt-6 border-t border-gray-800">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">How to use</p>
+                <p class="text-gray-400 text-sm">Two sprays. Pillow and sheets. Lights out.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 6: THE RITUAL™ -->
+        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
+          <div class="absolute inset-0 bg-gradient-to-br from-amber-900/0 to-amber-900/0 group-hover:from-amber-900/5 group-hover:to-transparent transition-all duration-300"></div>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <!-- Image Side -->
+            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
+              <div class="absolute inset-0 bg-gradient-to-br from-amber-600/10 to-transparent"></div>
+              <%= image_tag "ritual_card.png",
+                alt: "THE RITUAL™",
+                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(245,158,11,0.3)]" %>
+            </div>
+
+            <!-- Content Side -->
+            <div class="relative z-10 p-8 md:p-10">
+              <h3 class="text-2xl font-light text-white mb-2">THE RITUAL™</h3>
+              <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">End the day without negotiation.</p>
+
+              <p class="text-gray-300 leading-relaxed mb-4">
+                A single instruction card designed to remove choice at the exact moment choice becomes noise. It exists to replace effort with sequence—so sleep can begin without discussion.
+              </p>
+
+              <p class="text-gray-400 leading-relaxed mb-6 text-sm italic">
+                No affirmations. No reflection. No decisions to make.<br>
+                Just a fixed order the body learns to trust.
+              </p>
+
+              <div class="space-y-3 text-sm mb-6">
+                <div class="flex items-start gap-2">
+                  <span class="text-amber-400 mt-1">→</span>
+                  <span class="text-gray-400">Eliminates decision fatigue at night</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-amber-400 mt-1">→</span>
+                  <span class="text-gray-400">Creates a consistent neurological cue for sleep</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="text-amber-400 mt-1">→</span>
+                  <span class="text-gray-400">The brain relaxes faster when the path is known</span>
+                </div>
+              </div>
+
+              <div class="mb-6 p-4 bg-[#0a0a0a]/50 border border-gray-800 rounded-sm">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">What's Printed on the Card</p>
+                <div class="space-y-2 text-sm text-gray-300">
+                  <p>1. Apply the Patch</p>
+                  <p>2. Dissolve</p>
+                  <p>3. Wear the Mask</p>
+                  <p>4. Enter Night</p>
+                </div>
+                <p class="text-xs text-gray-500 mt-3 italic">Nothing else is required.</p>
+              </div>
+
+              <div class="pt-6 border-t border-gray-800">
+                <p class="text-xs text-gray-400 italic">The card is meant to be seen briefly, then ignored. Its role is not to inspire. Its role is to end the day.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy Section -->
+  <section class="px-4 py-32 border-t border-gray-900">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-light text-white mb-12 leading-tight">
+        This is not wellness.<br>
+        This is night ownership.
+      </h2>
+
+      <div class="space-y-8 text-lg text-gray-300 leading-relaxed">
+        <p>
+          You're not buying a product. You're buying a nightly transformation.
+        </p>
+        <p>
+          Sleep is where you upgrade your operating system. Where stress dissolves. Where your body rebuilds itself at the cellular level.
+        </p>
+        <p>
+          Most people treat sleep like a chore. You're about to treat it like a competitive advantage.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Proof Section -->
+  <section class="px-4 py-32 border-t border-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-light text-white mb-16 text-center">What People Say</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Testimonial 1 -->
+        <div class="bg-[#1a1a1a] border border-gray-800 rounded-sm p-8">
+          <div class="flex gap-1 mb-4">
+            <% 5.times do %>
+              <span class="text-yellow-500">★</span>
+            <% end %>
+          </div>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "I've tried everything. This is the first thing that actually worked. I sleep deeper, wake up sharper."
+          </p>
+          <p class="text-sm text-gray-500">— Sarah M., London</p>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="bg-[#1a1a1a] border border-gray-800 rounded-sm p-8">
+          <div class="flex gap-1 mb-4">
+            <% 5.times do %>
+              <span class="text-yellow-500">★</span>
+            <% end %>
+          </div>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "It's not just sleep. It's a complete reset. I feel like I'm operating at a different level now."
+          </p>
+          <p class="text-sm text-gray-500">— James K., Manchester</p>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="bg-[#1a1a1a] border border-gray-800 rounded-sm p-8">
+          <div class="flex gap-1 mb-4">
+            <% 5.times do %>
+              <span class="text-yellow-500">★</span>
+            <% end %>
+          </div>
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            "The ritual card alone changed everything. Finally, a system that works. No more lying awake."
+          </p>
+          <p class="text-sm text-gray-500">— Emma R., Edinburgh</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="px-4 py-32 border-t border-gray-900">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl md:text-5xl font-light text-white mb-6">Choose Your Path</h2>
+        <p class="text-xl text-gray-400">One-time upgrade or ongoing ritual.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- One-time Option -->
+        <div class="bg-[#1a1a1a] border border-gray-800 rounded-sm p-10 hover:border-gray-700 transition-all">
+          <div class="mb-8">
+            <p class="text-sm text-gray-500 uppercase tracking-widest mb-2">One-Time</p>
+            <h3 class="text-3xl font-light text-white mb-4">Initial Box</h3>
+            <div class="flex items-baseline gap-2 mb-4">
+              <span class="text-6xl font-light text-white">£149</span>
+            </div>
+            <p class="text-gray-400">
+              Everything you need to transform your sleep. Try it once. See the difference.
+            </p>
+          </div>
+
+          <ul class="space-y-3 mb-8 text-gray-300">
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>Complete Sleep Upgrade™ box</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>30-day supply of patches</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>The Ritual Card protocol</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>30-day money-back guarantee</span>
+            </li>
+          </ul>
+
+          <%= link_to "Get Started",
+            upgrade_path,
+            class: "block w-full text-center px-8 py-4 border border-gray-700 text-white rounded-sm hover:bg-[#2a2a2a] transition-colors font-medium" %>
+        </div>
+
+        <!-- Subscription Option (Highlighted) -->
+        <div class="relative group">
+          <!-- Glow Effect -->
+          <div class="absolute -inset-1 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-sm blur-xl group-hover:blur-2xl transition-all duration-300 opacity-75 group-hover:opacity-100"></div>
+
+          <div class="relative bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] border-2 border-gray-600 rounded-sm p-10 hover:border-gray-500 transition-all">
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+              <span class="bg-gradient-to-r from-purple-500 to-blue-500 text-white px-4 py-1 text-xs font-medium uppercase tracking-wider rounded-full shadow-lg">
+                Most Popular
+            </span>
+          </div>
+
+          <div class="mb-8">
+            <p class="text-sm text-gray-400 uppercase tracking-widest mb-2">Subscription</p>
+            <h3 class="text-3xl font-light text-white mb-4">Monthly Ritual</h3>
+            <div class="flex items-baseline gap-2 mb-2">
+              <span class="text-6xl font-light text-white">£39</span>
+              <span class="text-gray-400 text-xl">/month</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-4">£149 initial box, then £39/month</p>
+            <p class="text-gray-300">
+              Never run out. Automatic refills. Pause or cancel anytime.
+            </p>
+          </div>
+
+          <ul class="space-y-3 mb-8 text-gray-200">
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>Complete Sleep Upgrade™ box</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>Monthly patch refills (automatic)</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>Priority support</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>Pause or cancel anytime</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-400 mt-1">✓</span>
+              <span>30-day money-back guarantee</span>
+            </li>
+          </ul>
+
+            <%= link_to "Begin Your Ritual",
+              upgrade_path,
+              class: "block w-full text-center px-8 py-4 bg-white text-black rounded-sm hover:bg-gray-200 transition-all font-medium shadow-lg hover:shadow-xl transform hover:-translate-y-0.5" %>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-sm text-gray-500 mt-8">
+        All prices in GBP. Secure checkout powered by Stripe.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="px-4 py-32 border-t border-gray-900">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-light text-white mb-16 text-center">Questions</h2>
+
+      <div class="space-y-8">
+        <div class="border-b border-gray-800 pb-8">
+          <h3 class="text-xl text-white mb-3">How quickly will I see results?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Most people notice a difference the first night. Deeper sleep within 3-5 days. Full transformation within 2 weeks.
+          </p>
+        </div>
+
+        <div class="border-b border-gray-800 pb-8">
+          <h3 class="text-xl text-white mb-3">Is this safe?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            All ingredients are natural, non-habit forming, and third-party tested. No prescription needed. No grogginess.
+          </p>
+        </div>
+
+        <div class="border-b border-gray-800 pb-8">
+          <h3 class="text-xl text-white mb-3">Can I cancel my subscription?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            Yes. Anytime. No questions asked. Pause, resume, or cancel from your account dashboard.
+          </p>
+        </div>
+
+        <div class="border-b border-gray-800 pb-8">
+          <h3 class="text-xl text-white mb-3">What if it doesn't work for me?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            30-day money-back guarantee. If you're not sleeping better, we'll refund you. Simple.
+          </p>
+        </div>
+
+        <div class="pb-8">
+          <h3 class="text-xl text-white mb-3">How is this different from other sleep products?</h3>
+          <p class="text-gray-400 leading-relaxed">
+            This isn't a supplement. It's a system. The combination of the mask, patches, formula, and ritual protocol is what makes it work. It's designed, not just sold.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="relative px-4 py-32 border-t border-gray-900 overflow-hidden">
+    <!-- Radial Glow Background -->
+    <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gradient-radial from-purple-900/10 via-transparent to-transparent rounded-full filter blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+      <h2 class="text-5xl md:text-6xl font-light text-white mb-8 leading-tight">
+        Own your night.
+      </h2>
+      <p class="text-xl text-gray-400 mb-12 leading-relaxed">
+        Limited availability. Invitation only.
+      </p>
+
+      <div class="relative inline-block group">
+        <!-- Button Glow Effect -->
+        <div class="absolute -inset-2 bg-gradient-to-r from-purple-600/30 to-blue-600/30 rounded-sm blur-lg group-hover:blur-xl transition-all duration-300 opacity-0 group-hover:opacity-100"></div>
+
+        <%= link_to "Begin Your Upgrade",
+          upgrade_path,
+          class: "relative inline-block px-12 py-5 bg-white text-black font-medium rounded-sm hover:bg-gray-200 transition-all text-lg shadow-xl hover:shadow-2xl transform hover:-translate-y-1" %>
+      </div>
+
+      <div class="flex items-center justify-center gap-12 mt-12 text-sm text-gray-500">
+        <div class="flex items-center gap-2">
+          <span>🔒</span>
+          <span>Secure checkout</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span>✓</span>
+          <span>30-day guarantee</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span>🚚</span>
+          <span>Ships in 2-3 days</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
