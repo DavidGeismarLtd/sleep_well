@@ -1,5 +1,5 @@
 <!-- Navigation Bar -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-gray-900" data-controller="mobile-menu">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/60 backdrop-blur-xl border-b border-gray-900 navbar-visible" data-controller="mobile-menu" data-scroll-effects-target="navbar">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
@@ -12,6 +12,10 @@
       <!-- Navigation Links -->
       <div class="hidden md:flex items-center space-x-8">
         <%= link_to "Product", product_path, class: "text-gray-400 hover:text-white transition-colors text-sm" %>
+        <a href="#the-box" class="text-gray-400 hover:text-white transition-colors text-sm">The Box</a>
+        <a href="#whats-inside" class="text-gray-400 hover:text-white transition-colors text-sm">What's Inside</a>
+        <a href="#pricing" class="text-gray-400 hover:text-white transition-colors text-sm">Pricing</a>
+        <a href="#faq" class="text-gray-400 hover:text-white transition-colors text-sm">FAQ</a>
         <%= link_to "Upgrade", upgrade_path, class: "text-gray-400 hover:text-white transition-colors text-sm" %>
 
         <% if current_user %>
@@ -37,6 +41,10 @@
   <div class="hidden md:hidden" data-mobile-menu-target="menu">
     <div class="px-2 pt-2 pb-3 space-y-1 bg-[#0a0a0a] border-t border-gray-900">
       <%= link_to "Product", product_path, class: "block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm" %>
+      <a href="#the-box" class="block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm">The Box</a>
+      <a href="#whats-inside" class="block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm">What's Inside</a>
+      <a href="#pricing" class="block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm">Pricing</a>
+      <a href="#faq" class="block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm">FAQ</a>
       <%= link_to "Upgrade", upgrade_path, class: "block px-3 py-2 text-gray-400 hover:text-white transition-colors text-sm" %>
 
       <% if current_user %>
@@ -49,7 +57,7 @@
   </div>
 </nav>
 
-<div class="min-h-screen bg-[#0a0a0a] relative overflow-hidden">
+<div class="min-h-screen bg-[#0a0a0a] relative overflow-hidden" data-controller="scroll-effects" data-action="scroll@window->scroll-effects#onScroll">
   <!-- Animated Background Effects -->
   <div class="fixed inset-0 overflow-hidden pointer-events-none">
     <!-- Gradient Orbs with Animation -->
@@ -66,7 +74,7 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 pt-32">
+  <section id="the-box" class="relative min-h-screen flex flex-col items-center justify-center px-4 py-20 pt-32">
     <!-- Enhanced Spotlight Effect for Hero -->
     <div class="absolute inset-0 bg-gradient-radial from-purple-900/20 via-transparent to-transparent pointer-events-none"></div>
     <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1200px] h-[1200px] bg-gradient-radial from-blue-600/15 via-purple-600/10 to-transparent rounded-full filter blur-3xl pointer-events-none"></div>
@@ -141,7 +149,7 @@
   </section>
 
   <!-- What's Inside Section -->
-  <section class="relative px-4 py-32 border-t border-gray-900">
+  <section id="whats-inside" class="relative px-4 py-32 border-t border-gray-900 scroll-section" data-scroll-effects-target="section">
     <!-- Subtle Background Glow -->
     <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-indigo-900/5 to-transparent rounded-full filter blur-3xl pointer-events-none"></div>
 
@@ -153,34 +161,24 @@
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Item 1: THE DESCENT™ Night Drops -->
-        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
-          <div class="absolute inset-0 bg-gradient-to-br from-blue-900/0 to-blue-900/0 group-hover:from-blue-900/5 group-hover:to-transparent transition-all duration-300"></div>
-
-          <div class="grid md:grid-cols-2 gap-8 items-center">
-            <!-- Image Side -->
-            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
-              <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent"></div>
-              <%= image_tag "sleep_drops.png",
-                alt: "THE DESCENT™ Night Drops",
-                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(59,130,246,0.3)]" %>
-            </div>
-
+      <div class="space-y-24">
+        <!-- Item 1: THE DESCENT™ Night Drops (Text Left, Image Right) -->
+        <div class="scroll-card" data-scroll-effects-target="card">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
             <!-- Content Side -->
-            <div class="relative z-10 p-8 md:p-10">
-              <h3 class="text-2xl font-light text-white mb-2">THE DESCENT™</h3>
+            <div class="order-2 md:order-1">
+              <h3 class="text-3xl font-light text-white mb-2">THE DESCENT™</h3>
               <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Night Drops (Tincture)</p>
 
-              <p class="text-gray-300 leading-relaxed mb-4 italic">
+              <p class="text-gray-300 leading-relaxed mb-4 italic text-lg">
                 Control the fall.
               </p>
 
-              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+              <p class="text-gray-400 leading-relaxed mb-6">
                 A non-melatonin botanical tincture engineered for evenings that refuse to slow down. Each drop is a measured reduction in pace—nothing more, nothing less.
               </p>
 
-              <div class="space-y-3 text-sm mb-6">
+              <div class="space-y-3 mb-6">
                 <div class="flex items-start gap-2">
                   <span class="text-blue-400 mt-1">→</span>
                   <span class="text-gray-400">Softens physical and cognitive tension</span>
@@ -195,41 +193,51 @@
                 </div>
               </div>
 
-              <div class="mt-6 pt-6 border-t border-gray-800">
+              <div class="pt-6 border-t border-gray-800">
                 <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Use</p>
-                <p class="text-gray-400 text-sm">2–4 drops. Fifteen minutes before bed. After that, nothing else matters.</p>
+                <p class="text-gray-400">2–4 drops. Fifteen minutes before bed. After that, nothing else matters.</p>
+              </div>
+            </div>
+
+            <!-- Image Side -->
+            <div class="order-1 md:order-2 relative">
+              <div class="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent rounded-sm filter blur-3xl"></div>
+              <div class="relative bg-gradient-to-br from-gray-800/30 via-gray-700/20 to-gray-800/30 rounded-sm border border-gray-700/50 p-12 flex items-center justify-center min-h-[400px]">
+                <%= image_tag "sleep_drops.png",
+                  alt: "THE DESCENT™ Night Drops",
+                  class: "w-full h-auto object-contain drop-shadow-[0_10px_60px_rgba(59,130,246,0.4)]" %>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Item 3: THE MASK™ -->
-        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
-          <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/0 to-indigo-900/0 group-hover:from-indigo-900/5 group-hover:to-transparent transition-all duration-300"></div>
-
-          <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Item 2: THE MASK™ (Image Left, Text Right) -->
+        <div class="scroll-card" data-scroll-effects-target="card">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
             <!-- Image Side -->
-            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
-              <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/10 to-transparent"></div>
-              <%= image_tag "sleep_mask.png",
-                alt: "THE MASK™",
-                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(99,102,241,0.3)]" %>
+            <div class="relative">
+              <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/20 to-transparent rounded-sm filter blur-3xl"></div>
+              <div class="relative bg-gradient-to-br from-gray-800/30 via-gray-700/20 to-gray-800/30 rounded-sm border border-gray-700/50 p-12 flex items-center justify-center min-h-[400px]">
+                <%= image_tag "sleep_mask.png",
+                  alt: "THE MASK™",
+                  class: "w-full h-auto object-contain drop-shadow-[0_10px_60px_rgba(99,102,241,0.4)]" %>
+              </div>
             </div>
 
             <!-- Content Side -->
-            <div class="relative z-10 p-8 md:p-10">
-              <h3 class="text-2xl font-light text-white mb-2">THE MASK™</h3>
+            <div>
+              <h3 class="text-3xl font-light text-white mb-2">THE MASK™</h3>
               <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Darkness, engineered.</p>
 
               <p class="text-gray-300 leading-relaxed mb-4">
                 THE MASK™ is not an accessory. It is a boundary. A physical signal to the brain that the external world is no longer relevant.
               </p>
 
-              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+              <p class="text-gray-400 leading-relaxed mb-6">
                 Designed with a sculpted, weighted form, it applies gentle pressure while eliminating light completely—triggering the body's most primitive sleep cues.
               </p>
 
-              <div class="space-y-3 text-sm mb-6">
+              <div class="space-y-3 mb-6">
                 <div class="flex items-start gap-2">
                   <span class="text-indigo-400 mt-1">→</span>
                   <span class="text-gray-400">Creates total visual blackout, even in daylight</span>
@@ -246,39 +254,29 @@
 
               <div class="pt-6 border-t border-gray-800">
                 <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">How to use</p>
-                <p class="text-gray-400 text-sm">Set it beside the bed. Turn off the light. Put it on last.</p>
+                <p class="text-gray-400">Set it beside the bed. Turn off the light. Put it on last.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Item 4: THE PATCH™ -->
-        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
-          <div class="absolute inset-0 bg-gradient-to-br from-purple-900/0 to-purple-900/0 group-hover:from-purple-900/5 group-hover:to-transparent transition-all duration-300"></div>
-
-          <div class="grid md:grid-cols-2 gap-8 items-center">
-            <!-- Image Side -->
-            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
-              <div class="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-transparent"></div>
-              <%= image_tag "transdermal_patch.png",
-                alt: "THE PATCH™",
-                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(139,92,246,0.3)]" %>
-            </div>
-
+        <!-- Item 3: THE PATCH™ (Text Left, Image Right) -->
+        <div class="scroll-card" data-scroll-effects-target="card">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
             <!-- Content Side -->
-            <div class="relative z-10 p-8 md:p-10">
-              <h3 class="text-2xl font-light text-white mb-2">THE PATCH™</h3>
+            <div class="order-2 md:order-1">
+              <h3 class="text-3xl font-light text-white mb-2">THE PATCH™</h3>
               <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">Apply. Then let go.</p>
 
               <p class="text-gray-300 leading-relaxed mb-4">
                 THE PATCH™ is a transdermal sleep patch designed to guide the body into rest without forcing it. No pills. No melatonin. No digestion.
               </p>
 
-              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+              <p class="text-gray-400 leading-relaxed mb-6">
                 Applied to the skin, it delivers a slow, steady signal that the day is over—quieting the nervous system while you do nothing at all.
               </p>
 
-              <div class="space-y-3 text-sm mb-6">
+              <div class="space-y-3 mb-6">
                 <div class="flex items-start gap-2">
                   <span class="text-violet-400 mt-1">→</span>
                   <span class="text-gray-400">Supports a gradual physiological downshift</span>
@@ -295,40 +293,50 @@
 
               <div class="pt-6 border-t border-gray-800">
                 <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">How to use</p>
-                <p class="text-gray-400 text-sm">Apply once. Before screens go dark. Then stop intervening.</p>
+                <p class="text-gray-400">Apply once. Before screens go dark. Then stop intervening.</p>
+              </div>
+            </div>
+
+            <!-- Image Side -->
+            <div class="order-1 md:order-2 relative">
+              <div class="absolute inset-0 bg-gradient-to-br from-violet-600/20 to-transparent rounded-sm filter blur-3xl"></div>
+              <div class="relative bg-gradient-to-br from-gray-800/30 via-gray-700/20 to-gray-800/30 rounded-sm border border-gray-700/50 p-12 flex items-center justify-center min-h-[400px]">
+                <%= image_tag "transdermal_patch.png",
+                  alt: "THE PATCH™",
+                  class: "w-full h-auto object-contain drop-shadow-[0_10px_60px_rgba(139,92,246,0.4)]" %>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Item 5: NIGHT MIST™ -->
-        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
-          <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/0 to-cyan-900/0 group-hover:from-cyan-900/5 group-hover:to-transparent transition-all duration-300"></div>
-
-          <div class="grid md:grid-cols-2 gap-8 items-center">
+        <!-- Item 4: NIGHT MIST™ (Image Left, Text Right) -->
+        <div class="scroll-card" data-scroll-effects-target="card">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
             <!-- Image Side -->
-            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
-              <div class="absolute inset-0 bg-gradient-to-br from-cyan-600/10 to-transparent"></div>
-              <%= image_tag "nightime_mist.png",
-                alt: "NIGHT MIST™",
-                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(34,211,238,0.3)]" %>
+            <div class="relative">
+              <div class="absolute inset-0 bg-gradient-to-br from-cyan-600/20 to-transparent rounded-sm filter blur-3xl"></div>
+              <div class="relative bg-gradient-to-br from-gray-800/30 via-gray-700/20 to-gray-800/30 rounded-sm border border-gray-700/50 p-12 flex items-center justify-center min-h-[400px]">
+                <%= image_tag "nightime_mist.png",
+                  alt: "NIGHT MIST™",
+                  class: "w-full h-auto object-contain drop-shadow-[0_10px_60px_rgba(34,211,238,0.4)]" %>
+              </div>
             </div>
 
             <!-- Content Side -->
-            <div class="relative z-10 p-8 md:p-10">
-              <h3 class="text-2xl font-light text-white mb-2">NIGHT MIST™</h3>
+            <div>
+              <h3 class="text-3xl font-light text-white mb-2">NIGHT MIST™</h3>
               <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">The room goes quiet before you do.</p>
 
-              <p class="text-gray-300 leading-relaxed mb-4 italic">
+              <p class="text-gray-300 leading-relaxed mb-4 italic text-lg">
                 This is not fragrance for pleasure.<br>
                 It is environmental permission.
               </p>
 
-              <p class="text-gray-400 leading-relaxed mb-6 text-sm">
+              <p class="text-gray-400 leading-relaxed mb-6">
                 A single-scent pillow and linen spray designed to change the atmosphere, not overpower it. Applied to fabric, the scent settles slowly—creating a consistent sensory cue the brain learns to associate with rest.
               </p>
 
-              <div class="space-y-3 text-sm mb-6">
+              <div class="space-y-3 mb-6">
                 <div class="flex items-start gap-2">
                   <span class="text-cyan-400 mt-1">→</span>
                   <span class="text-gray-400">Marks the transition from day to night</span>
@@ -345,45 +353,35 @@
 
               <div class="mb-6 p-4 bg-[#0a0a0a]/50 border border-gray-800 rounded-sm">
                 <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Scent Profile</p>
-                <p class="text-gray-400 text-sm">Warm. Dry. Subtle. Notes of soft wood, quiet air, and skin-level warmth.</p>
+                <p class="text-gray-400">Warm. Dry. Subtle. Notes of soft wood, quiet air, and skin-level warmth.</p>
               </div>
 
               <div class="pt-6 border-t border-gray-800">
                 <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">How to use</p>
-                <p class="text-gray-400 text-sm">Two sprays. Pillow and sheets. Lights out.</p>
+                <p class="text-gray-400">Two sprays. Pillow and sheets. Lights out.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Item 6: THE RITUAL™ -->
-        <div class="group relative bg-[#1a1a1a] border border-gray-800 rounded-sm overflow-hidden hover:border-gray-700 transition-all duration-300 lg:col-span-2">
-          <div class="absolute inset-0 bg-gradient-to-br from-amber-900/0 to-amber-900/0 group-hover:from-amber-900/5 group-hover:to-transparent transition-all duration-300"></div>
-
-          <div class="grid md:grid-cols-2 gap-8 items-center">
-            <!-- Image Side -->
-            <div class="relative h-full min-h-[300px] bg-gradient-to-br from-gray-800/20 to-gray-900/20 flex items-center justify-center p-8">
-              <div class="absolute inset-0 bg-gradient-to-br from-amber-600/10 to-transparent"></div>
-              <%= image_tag "ritual_card.png",
-                alt: "THE RITUAL™",
-                class: "relative z-10 w-full h-auto object-contain drop-shadow-[0_10px_40px_rgba(245,158,11,0.3)]" %>
-            </div>
-
+        <!-- Item 5: THE RITUAL™ (Text Left, Image Right) -->
+        <div class="scroll-card" data-scroll-effects-target="card">
+          <div class="grid md:grid-cols-2 gap-12 items-center">
             <!-- Content Side -->
-            <div class="relative z-10 p-8 md:p-10">
-              <h3 class="text-2xl font-light text-white mb-2">THE RITUAL™</h3>
+            <div class="order-2 md:order-1">
+              <h3 class="text-3xl font-light text-white mb-2">THE RITUAL™</h3>
               <p class="text-sm text-gray-500 uppercase tracking-widest mb-6">End the day without negotiation.</p>
 
               <p class="text-gray-300 leading-relaxed mb-4">
                 A single instruction card designed to remove choice at the exact moment choice becomes noise. It exists to replace effort with sequence—so sleep can begin without discussion.
               </p>
 
-              <p class="text-gray-400 leading-relaxed mb-6 text-sm italic">
+              <p class="text-gray-400 leading-relaxed mb-6 italic">
                 No affirmations. No reflection. No decisions to make.<br>
                 Just a fixed order the body learns to trust.
               </p>
 
-              <div class="space-y-3 text-sm mb-6">
+              <div class="space-y-3 mb-6">
                 <div class="flex items-start gap-2">
                   <span class="text-amber-400 mt-1">→</span>
                   <span class="text-gray-400">Eliminates decision fatigue at night</span>
@@ -400,7 +398,7 @@
 
               <div class="mb-6 p-4 bg-[#0a0a0a]/50 border border-gray-800 rounded-sm">
                 <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">What's Printed on the Card</p>
-                <div class="space-y-2 text-sm text-gray-300">
+                <div class="space-y-2 text-gray-300">
                   <p>1. Apply the Patch</p>
                   <p>2. Dissolve</p>
                   <p>3. Wear the Mask</p>
@@ -413,6 +411,16 @@
                 <p class="text-xs text-gray-400 italic">The card is meant to be seen briefly, then ignored. Its role is not to inspire. Its role is to end the day.</p>
               </div>
             </div>
+
+            <!-- Image Side -->
+            <div class="order-1 md:order-2 relative">
+              <div class="absolute inset-0 bg-gradient-to-br from-amber-600/20 to-transparent rounded-sm filter blur-3xl"></div>
+              <div class="relative bg-gradient-to-br from-gray-800/30 via-gray-700/20 to-gray-800/30 rounded-sm border border-gray-700/50 p-12 flex items-center justify-center min-h-[400px]">
+                <%= image_tag "ritual_card.png",
+                  alt: "THE RITUAL™",
+                  class: "w-full h-auto object-contain drop-shadow-[0_10px_60px_rgba(245,158,11,0.4)]" %>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -420,7 +428,7 @@
   </section>
 
   <!-- Philosophy Section -->
-  <section class="px-4 py-32 border-t border-gray-900">
+  <section class="px-4 py-32 border-t border-gray-900 scroll-section" data-scroll-effects-target="section">
     <div class="max-w-4xl mx-auto text-center">
       <h2 class="text-4xl md:text-5xl font-light text-white mb-12 leading-tight">
         This is not wellness.<br>
@@ -442,7 +450,7 @@
   </section>
 
   <!-- Social Proof Section -->
-  <section class="px-4 py-32 border-t border-gray-900">
+  <section class="px-4 py-32 border-t border-gray-900 scroll-section" data-scroll-effects-target="section">
     <div class="max-w-6xl mx-auto">
       <h2 class="text-4xl md:text-5xl font-light text-white mb-16 text-center">What People Say</h2>
 
@@ -490,7 +498,7 @@
   </section>
 
   <!-- Pricing Section -->
-  <section class="px-4 py-32 border-t border-gray-900">
+  <section id="pricing" class="px-4 py-32 border-t border-gray-900 scroll-section" data-scroll-effects-target="section">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-16">
         <h2 class="text-4xl md:text-5xl font-light text-white mb-6">Choose Your Path</h2>
@@ -597,7 +605,7 @@
   </section>
 
   <!-- FAQ Section -->
-  <section class="px-4 py-32 border-t border-gray-900">
+  <section id="faq" class="px-4 py-32 border-t border-gray-900 scroll-section" data-scroll-effects-target="section">
     <div class="max-w-3xl mx-auto">
       <h2 class="text-4xl md:text-5xl font-light text-white mb-16 text-center">Questions</h2>
 
@@ -641,7 +649,7 @@
   </section>
 
   <!-- Final CTA Section -->
-  <section class="relative px-4 py-32 border-t border-gray-900 overflow-hidden">
+  <section class="relative px-4 py-32 border-t border-gray-900 overflow-hidden scroll-section" data-scroll-effects-target="section">
     <!-- Radial Glow Background -->
     <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-gradient-radial from-purple-900/10 via-transparent to-transparent rounded-full filter blur-3xl pointer-events-none"></div>
 
