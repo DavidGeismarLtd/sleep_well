@@ -26,7 +26,7 @@ gem "bcrypt", "~> 3.1.7"
 gem "stripe", "~> 12.0"
 
 # Money handling
-gem "money-rails", "~> 1.15"
+gem "money-rails", "~> 3.0"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
