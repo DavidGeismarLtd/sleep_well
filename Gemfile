@@ -23,7 +23,7 @@ gem "jbuilder"
 gem "bcrypt", "~> 3.1.7"
 
 # Stripe payment processing
-gem "stripe", "~> 12.0"
+gem "stripe", "~> 18.3"
 
 # Money handling
 gem "money-rails", "~> 1.15"
